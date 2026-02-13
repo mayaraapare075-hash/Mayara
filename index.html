@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Maserati V4 - Distance</title>
+    <style>
+        /* Base Otimizada para Celular */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: rgba(0,0,0,0.1); 
+            height: 100vh; 
+            overflow: hidden; 
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Estrutura Premium do Painel */
+        #painel-maserati {
+            position: absolute;
+            top: 60px;
+            left: 25px;
+            width: 230px;
+            background: rgba(10, 10, 10, 0.98);
+            border: 2px solid #00f2ff;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.5);
+            z-index: 9999;
+            transition: box-shadow 0.3s;
+        }
+
+        /* Cabeçalho de Arrastar */
+        .header {
+            padding: 18px;
+            background: linear-gradient(135deg, #00f2ff, #7000ff);
+            color: #fff;
+            text-align: center;
+            font-weight: 900;
+            border-radius: 13px 13px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: move;
+            touch-action: none;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        /* Conteúdo do Menu */
+        .corpo {
+            padding: 20px;
+            color: white;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .label-feature {
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .info-puxar {
+            font-size: 11px;
+            color: #00f2ff;
+            text-align: center;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        /* Botão Switch (Ativar/Desativar) */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #222;
+            transition: .4s;
+            border-radius: 34px;
+            border: 1px solid #444;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 2px;
+            background-color: #fff;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #000;
+        }
+
+        input:checked + .slider { background-color: #00f2ff; border-color: #00f2ff; }
+        input:checked + .slider:before { transform: translateX(21px); background-color: #fff; }
+
+        /* Rodapé dinâmico */
+        .footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 11px;
+            color: #555;
+            border-top: 1px solid #1a1a1a;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="painel-maserati">
+    <div class="header" id="drag">MASERATI</div>
+    
+    <div class="corpo">
+        <span class="info-puxar">🎯 Alvo: Cabeça (Lock)</span>
+        
+        <div class="item">
+            <span class="label-feature">AIMBOT HEAD</span>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <span class="label-feature">ESP DISTÂNCIA</span>
+            <label class="switch">
+                <input type="checkbox" id="checkDist">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="item">
+            <span class="label-feature">ESP LINHAS</span>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="footer" id="status-txt">SISTEMA ATIVO</div>
+</div>
+
+<script>
+    // Sistema de Movimentação Touch (Celular)
+    const p = document.getElementById("painel-maserati");
+    const d = document.getElementById("drag");
+
+    let active = false;
+    let currentX, currentY, initialX, initialY, xOffset = 0, yOffset = 0;
+
+    d.addEventListener("touchstart", (e) => {
+        initialX = e.touches[0].clientX - xOffset;
+        initialY = e.touches[0].clientY - yOffset;
+        active = true;
+    }, {passive: true});
+
+    document.addEventListener("touchend", () => { active = false; }, {passive: true});
+
+    document.addEventListener("touchmove", (e) => {
+        if (active) {
+            e.preventDefault();
+            currentX = e.touches[0].clientX - initialX;
+            currentY = e.touches[0].clientY - initialY;
+            xOffset = currentX;
+            yOffset = currentY;
+            p.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        }
+    }, {passive: false});
+
+    // Função Visual para Simular Ativação de Distância
+    const checkDist = document.getElementById("checkDist");
+    const statusTxt = document.getElementById("status-txt");
+
+    checkDist.addEventListener('change', function() {
+        if(this.checked) {
+            statusTxt.style.color = "#00f2ff";
+            statusTxt.innerText = "ESP DISTÂNCIA: ON";
+        } else {
+            statusTxt.style.color = "#555";
+            statusTxt.innerText = "SISTEMA ATIVO";
+        }
+    });
+</script>
+
+</body>
+</html>
